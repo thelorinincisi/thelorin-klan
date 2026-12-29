@@ -1328,8 +1328,8 @@
                     const m = klanUyeleri.find(u => String(u.oyuncu) === String(player));
                     if (m) m.lk = data.newBalance;
 
-                    const codeLine = data.couponCode ? `\nKupon Kodun: ${data.couponCode}` : '';
-                    alert(`✅ BAŞARILI!\n\n${data.message}${codeLine}\nYeni Bakiye: ${data.newBalance} LK`);
+                    alert(`✅ BAŞARILI!\n\n${data.message}\nYeni Bakiye: ${data.newBalance} LK`);
+
                     renderMarketBalances();
                     loadLiveTicker();
                 } else {

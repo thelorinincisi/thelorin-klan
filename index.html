@@ -1325,7 +1325,11 @@
                 const data = await res.json();
                 
                 if(data.status === "success") {
-                    alert(`✅ BAŞARILI!\n\n${data.message}\nYeni Bakiye: ${data.newBalance} LK`);
+                    const m = klanUyeleri.find(u => String(u.oyuncu) === String(player));
+                    if (m) m.lk = data.newBalance;
+
+                    const codeLine = data.couponCode ? `\nKupon Kodun: ${data.couponCode}` : '';
+                    alert(`✅ BAŞARILI!\n\n${data.message}${codeLine}\nYeni Bakiye: ${data.newBalance} LK`);
                     renderMarketBalances();
                     loadLiveTicker();
                 } else {
@@ -1338,6 +1342,7 @@
                 btnEl.innerText = "SATIN AL";
             }
         }
+
 
         async function renderMarketBalances() {
             const body = document.getElementById('marketBalanceBody');

@@ -3,438 +3,409 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thelorin Vadisi — 2D Çiftlik & Kafe</title>
+    <title>Thelorin Vadisi — Çiftlik & Kafe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-cream: #f4ecdc;
-            --bg-paper: #fcf8ef;
-            --wood-dark: #5e3a20;
-            --wood-mid: #8b5a34;
+            --wood-dark: #4a2c16;
+            --wood-mid: #754926;
             --wood-light: #d7b892;
-            --leaf-green: #437c47;
-            --leaf-soft: #e4efe3;
-            --wheat-gold: #d9a036;
-            --thelorin-plum: #5b3b73;
-            --thelorin-lavender: #ebe3f3;
-            --text-main: #3b2a1e;
-            --text-muted: #76604e;
+            --paper: #fcf6e8;
+            --leaf: #3f7d43;
+            --gold: #dfa436;
+            --plum: #5b3b73;
             --danger: #b93d3d;
-            --shadow: 0 6px 18px rgba(94, 58, 32, 0.14);
+            --text: #362417;
+            --muted: #705846;
         }
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Nunito', sans-serif; background: #2c1e12; color: var(--text); }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background-color: var(--bg-cream);
-            color: var(--text-main);
-            font-family: 'Nunito', sans-serif;
-            min-height: 100vh;
-            padding: 12px 12px 48px;
-        }
-        .wrap { max-width: 1100px; margin: 0 auto; }
-
-        /* Üst Ahşap Tabela */
-        .valley-header {
-            background: linear-gradient(135deg, #6d4426 0%, #52321b 100%);
-            color: #fdf7ea;
-            border-radius: 18px;
-            padding: 16px 22px;
-            border: 3px solid #3f2513;
-            box-shadow: var(--shadow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+        /* Tam Ekran Oyun Sahnesi */
+        .scene {
             position: relative;
-        }
-        .valley-header::after {
-            content: "";
-            position: absolute;
-            top: 0; right: 24px;
-            width: 30px; height: 38px;
-            background: linear-gradient(180deg, var(--thelorin-plum), #3f2752);
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-            border-top: 3px solid var(--wheat-gold);
-        }
-        .brand-title { font-family: 'Fraunces', serif; font-size: clamp(1.4rem, 3.8vw, 1.9rem); font-weight: 800; }
-        .brand-sub { font-size: 0.9rem; color: #e6d6be; font-weight: 600; }
-        .back-link {
-            background: rgba(255,255,255,0.14);
-            color: #fdf7ea;
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            border: 1px solid rgba(255,255,255,0.22);
-            margin-right: 36px;
-        }
-
-        /* Giriş Kutusu */
-        .login-card {
-            background: var(--bg-paper);
-            border: 2px solid var(--wood-light);
-            border-radius: 16px;
-            padding: 26px;
-            margin: 22px auto;
-            max-width: 500px;
-            text-align: center;
-            box-shadow: var(--shadow);
-        }
-        .login-card h2 { font-family: 'Fraunces', serif; color: var(--wood-dark); margin-bottom: 8px; }
-        .login-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; }
-        .field {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 2px solid var(--wood-light);
-            background: #fff;
-            color: var(--text-main);
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.96rem;
-            font-weight: 700;
-            outline: none;
-        }
-        .field:focus { border-color: var(--leaf-green); }
-
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 10px 16px; border-radius: 10px; border: none;
-            font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.92rem;
-            cursor: pointer; transition: transform 0.12s;
-        }
-        .btn:active:not(:disabled) { transform: scale(0.97); }
-        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-green { background: var(--leaf-green); color: #fff; }
-        .btn-wood { background: var(--wood-mid); color: #fff; }
-        .btn-gold { background: var(--wheat-gold); color: #2f1f10; }
-        .btn-plum { background: var(--thelorin-plum); color: #fff; }
-        .btn-outline { background: #fff; border: 2px solid var(--wood-light); color: var(--wood-dark); }
-        .btn-danger { background: var(--danger); color: #fff; }
-        .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
-
-        /* Durum Çubuğu */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .stat-pill {
-            background: var(--bg-paper);
-            border: 2px solid var(--wood-light);
-            border-radius: 14px;
-            padding: 10px 12px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .stat-pill .icon { font-size: 1.45rem; }
-        .stat-pill .lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
-        .stat-pill .val { font-size: 1.08rem; font-weight: 800; color: var(--wood-dark); }
-
-        /* 2D KÖY HARİTASI */
-        .village-map {
-            margin-top: 16px;
-            background:
-                radial-gradient(circle at 20% 25%, #8cc26c 0%, transparent 45%),
-                radial-gradient(circle at 80% 70%, #7eb45f 0%, transparent 45%),
-                linear-gradient(180deg, #9ad078 0%, #7eb35d 100%);
-            border: 5px solid #6b4425;
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: var(--shadow), inset 0 0 0 3px #b08558;
-            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: url('Gemini_Generated_Image.jpeg') center center / cover no-repeat;
             overflow: hidden;
         }
-        .map-road {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-            gap: 12px;
-            margin-bottom: 16px;
+
+        /* Üst İnce HUD Bar */
+        .hud-top {
+            position: absolute;
+            top: 12px; left: 12px; right: 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+            z-index: 20;
+            pointer-events: none;
         }
-        .building-tile {
-            background: rgba(252, 248, 239, 0.94);
-            border: 3px solid #6b4425;
+        .hud-group { display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+        .hud-pill {
+            background: rgba(74, 44, 22, 0.92);
+            color: #fdf7ea;
+            border: 2px solid #d7b892;
+            border-radius: 99px;
+            padding: 6px 14px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            display: inline-flex; align-items: center; gap: 6px;
+            text-decoration: none;
+        }
+        .hud-pill.gold { color: #ffe08a; }
+        .hud-pill.lk { color: #e2c7ff; border-color: #b79fd0; }
+
+        /* Alt Oyun Çubuğu */
+        .hud-bottom {
+            position: absolute;
+            bottom: 14px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+            z-index: 20;
+            background: rgba(74, 44, 22, 0.9);
+            border: 2px solid #d7b892;
             border-radius: 16px;
-            padding: 12px 10px;
-            text-align: center;
+            padding: 8px 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            max-width: 96vw;
+        }
+
+        /* Tıklanabilir Harita Bölgeleri (Hotspots) */
+        .hotspot {
+            position: absolute;
             cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            box-shadow: 0 5px 0 #5b381e;
-            position: relative;
+            border-radius: 18px;
+            border: 2px solid transparent;
+            transition: background 0.18s, border-color 0.18s, transform 0.15s;
+            z-index: 10;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 6px;
         }
-        .building-tile:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #5b381e; }
-        .building-tile.active-b { border-color: var(--thelorin-plum); background: #fff; }
-        .building-icon { font-size: 2.1rem; line-height: 1.1; }
-        .building-name { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 800; color: var(--wood-dark); margin-top: 4px; }
-        .building-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
-        .badge-dot {
-            position: absolute; top: -8px; right: -8px;
-            background: var(--wheat-gold); color: #2f1f10;
-            font-size: 0.72rem; font-weight: 800;
-            padding: 2px 7px; border-radius: 99px; border: 2px solid #5b381e;
+        .hotspot:hover {
+            background: rgba(255, 248, 220, 0.22);
+            border-color: rgba(255, 232, 163, 0.85);
+            transform: scale(1.02);
         }
-
-        /* Çitli Tarla Alanı (Harita İçi) */
-        .fence-area {
-            background: repeating-linear-gradient(45deg, rgba(117,78,42,0.12), rgba(117,78,42,0.12) 10px, rgba(117,78,42,0.04) 10px, rgba(117,78,42,0.04) 20px);
-            border: 4px dashed #6b4425;
-            border-radius: 16px;
-            padding: 14px;
+        .hotspot-label {
+            background: rgba(74, 44, 22, 0.9);
+            color: #fdf7ea;
+            border: 1.5px solid #d7b892;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+            white-space: nowrap;
         }
-        .plots-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-            gap: 10px;
-        }
-        .plot-card {
-            background: repeating-linear-gradient(0deg, #a6784b, #a6784b 8px, #986b3f 8px, #986b3f 16px);
-            border: 3px solid #634022;
-            border-radius: 14px;
-            padding: 10px 8px;
-            text-align: center;
-            color: #fff;
-            min-height: 122px;
-            display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.22);
-        }
-        .plot-card.ready {
-            background: linear-gradient(180deg, #62a35b 0%, #437c47 100%);
-            border-color: #2c572f;
-        }
-        .plot-card.lavender {
-            background: linear-gradient(180deg, #8360a3 0%, #5b3b73 100%);
-            border-color: #3f2752;
-        }
-        .plot-emoji { font-size: 2rem; line-height: 1; }
-        .plot-name { font-weight: 800; font-size: 0.85rem; }
-        .plot-timer { font-size: 0.78rem; font-weight: 700; background: rgba(0,0,0,0.26); padding: 2px 8px; border-radius: 99px; }
-
-        /* Sekme Paneli */
-        .panel {
+        .hotspot-badge {
+            position: absolute; top: 4px; right: 6px;
+            background: var(--gold); color: #2b1a0c;
+            font-weight: 900; font-size: 0.74rem;
+            padding: 2px 7px; border-radius: 99px;
+            border: 2px solid var(--wood-dark);
             display: none;
-            background: var(--bg-paper);
-            border: 2px solid var(--wood-light);
-            border-radius: 16px;
-            padding: 18px;
-            margin-top: 14px;
-            box-shadow: var(--shadow);
         }
-        .panel.active { display: block; }
-        .panel-head {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-            border-bottom: 2px dashed #e2d1b6; padding-bottom: 10px; margin-bottom: 14px;
-        }
-        .panel-title { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--wood-dark); }
 
-        .seed-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-        .seed-chip {
-            background: rgba(255,255,255,0.92); border: 2px solid var(--wood-light); border-radius: 99px;
-            padding: 5px 10px; font-size: 0.82rem; font-weight: 700; color: var(--text-main); cursor: pointer;
-        }
-        .seed-chip.selected { background: var(--leaf-soft); border-color: var(--leaf-green); color: var(--leaf-green); }
-        .seed-chip.rare { border-color: #b79fd0; background: var(--thelorin-lavender); color: var(--thelorin-plum); }
+        /* Koordinatlar (16:9 Thelorin Vadisi görseline göre) */
+        #hs-animals { left: 4%; top: 20%; width: 31%; height: 42%; }
+        #hs-pond    { left: 2%; top: 72%; width: 25%; height: 26%; }
+        #hs-fields  { left: 31%; top: 44%; width: 42%; height: 48%; }
+        #hs-stall   { left: 42%; top: 10%; width: 14%; height: 20%; }
+        #hs-board   { left: 53%; top: 11%; width: 9%; height: 18%; }
+        #hs-cafe    { left: 66%; top: 14%; width: 30%; height: 42%; }
 
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        /* Butonlar */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 14px; border-radius: 10px; border: none;
+            font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.88rem;
+            cursor: pointer; transition: transform 0.12s;
+        }
+        .btn:active:not(:disabled) { transform: scale(0.96); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-green { background: var(--leaf); color: #fff; }
+        .btn-wood { background: var(--wood-mid); color: #fff; }
+        .btn-gold { background: var(--gold); color: #2b1a0c; }
+        .btn-plum { background: var(--plum); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: #fff; border: 2px solid var(--wood-light); color: var(--wood-dark); }
+        .btn-sm { padding: 5px 9px; font-size: 0.8rem; border-radius: 8px; }
+
+        /* Modal Pencereler */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(28, 17, 8, 0.65);
+            backdrop-filter: blur(2px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 50; padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: var(--paper);
+            border: 4px solid var(--wood-dark);
+            border-radius: 20px;
+            width: min(860px, 96vw);
+            max-height: 86vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.5);
+            user-select: text;
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-bottom: 2px dashed var(--wood-light); padding-bottom: 10px; margin-bottom: 14px;
+        }
+        .modal-title { font-family: 'Fraunces', serif; font-size: 1.35rem; color: var(--wood-dark); }
+        .close-btn {
+            background: var(--wood-dark); color: #fff; border: none;
+            width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer;
+        }
+
+        /* Giriş Ekranı */
+        .login-box {
+            background: var(--paper); border: 4px solid var(--wood-dark); border-radius: 22px;
+            padding: 26px; width: min(440px, 92vw); text-align: center;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+        }
+        .login-box h1 { font-family: 'Fraunces', serif; color: var(--wood-dark); margin-bottom: 6px; font-size: 1.7rem; }
+        .login-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+        .field {
+            width: 100%; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--wood-light);
+            background: #fff; color: var(--text); font-family: 'Nunito', sans-serif; font-weight: 700; outline: none;
+        }
+
+        /* İçerik Izgaraları */
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
         .item-box {
-            background: #fff; border: 2px solid #e7d9c1; border-radius: 14px; padding: 13px;
+            background: #fff; border: 2px solid #e7d9c1; border-radius: 14px; padding: 12px;
             display: flex; flex-direction: column; gap: 8px; justify-content: space-between;
         }
-        .item-top { display: flex; align-items: center; gap: 10px; }
-        .item-icon {
-            width: 42px; height: 42px; border-radius: 12px; background: var(--bg-cream);
-            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
-        }
         .item-title { font-weight: 800; font-size: 0.96rem; color: var(--wood-dark); }
-        .item-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .item-sub { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+        .plots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; }
+        .plot-card {
+            background: linear-gradient(180deg, #a6784b, #8b5e34);
+            border: 3px solid #5e3a20; border-radius: 14px; padding: 10px 8px;
+            text-align: center; color: #fff; min-height: 112px;
+            display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+        }
+        .plot-card.ready { background: linear-gradient(180deg, #5da057, #3f7d43); border-color: #265028; }
+        .plot-card.lavender { background: linear-gradient(180deg, #8360a3, #5b3b73); border-color: #3a234c; }
+        .seed-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .seed-chip {
+            background: #fff; border: 2px solid var(--wood-light); border-radius: 99px;
+            padding: 5px 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+        }
+        .seed-chip.selected { background: #e4efe3; border-color: var(--leaf); color: var(--leaf); }
+        .seed-chip.rare { background: #ebe3f3; border-color: #b79fd0; color: var(--plum); }
 
         .market-form {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1.2fr auto;
-            gap: 10px;
-            align-items: end;
-            background: #fff;
-            border: 2px solid #e7d9c1;
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 14px;
+            display: grid; grid-template-columns: 2fr 1fr 1.2fr auto; gap: 10px; align-items: end;
+            background: #fff; border: 2px solid #e7d9c1; border-radius: 14px; padding: 12px; margin-bottom: 14px;
         }
         @media (max-width: 720px) { .market-form { grid-template-columns: 1fr 1fr; } }
-        .form-lbl { display: block; font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 4px; }
+        .form-lbl { display: block; font-size: 0.76rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
 
         .station-title {
             font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--wood-dark);
-            margin: 16px 0 8px; padding-left: 10px; border-left: 4px solid var(--wheat-gold);
+            margin: 14px 0 8px; padding-left: 10px; border-left: 4px solid var(--gold);
         }
         .active-queue { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .queue-chip {
-            background: #fff8e7; border: 2px solid var(--wheat-gold); border-radius: 10px;
-            padding: 6px 10px; font-size: 0.84rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+            background: #fff6dc; border: 2px solid var(--gold); border-radius: 10px;
+            padding: 6px 10px; font-size: 0.82rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
         }
-        .queue-chip.done { background: var(--leaf-soft); border-color: var(--leaf-green); }
-
-        .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+        .queue-chip.done { background: #e4efe3; border-color: var(--leaf); }
+        .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
         .inv-card {
-            background: #fff; border: 1.5px solid var(--wood-light); border-radius: 12px;
-            padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            background: #fff; border: 1.5px solid var(--wood-light); border-radius: 10px;
+            padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
         }
 
         .toast {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            background: var(--wood-dark); color: #fdf7ea; padding: 12px 20px;
-            border-radius: 12px; font-weight: 700; font-size: 0.94rem;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.28); z-index: 999; display: none; max-width: 92vw; text-align: center;
+            position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+            background: var(--wood-dark); color: #fdf7ea; border: 2px solid var(--gold);
+            padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 999; display: none; max-width: 92vw; text-align: center;
         }
         .toast.show { display: block; }
     </style>
 </head>
 <body>
 
-<div class="wrap">
-    <header class="valley-header">
-        <div>
-            <div class="brand-title">🌾 Thelorin Vadisi</div>
-            <div class="brand-sub">2D Köy Haritası • Taş Fırın, Kafe & Klan Tezgahı</div>
+<div class="scene">
+    <!-- Üst HUD -->
+    <div class="hud-top" id="hudTop" style="display:none;">
+        <div class="hud-group">
+            <div class="hud-pill" id="stName">-</div>
+            <div class="hud-pill gold" id="stGold">250 Altın</div>
+            <div class="hud-pill lk" id="stLK">0 LK</div>
+            <div class="hud-pill" id="stLvl">Lv. 1</div>
+            <div class="hud-pill" id="stSave">Hazır</div>
         </div>
-        <a href="index.html" class="back-link">← Portala Dön</a>
-    </header>
-
-    <!-- Giriş Ekranı -->
-    <div class="login-card" id="loginCard">
-        <h2>Hoş Geldin Komşu!</h2>
-        <p>Kendi çiftliğini kurmak, mutfakta tarif pişirmek ve klan tezgahında takas yapmak için ismini ve 4 haneli Klan PIN'ini gir. İstersen Misafir modunda hemen deneyebilirsin.</p>
-        <select id="loginPlayer" class="field" style="margin-bottom:10px;"><option value="">Üyeler yükleniyor...</option></select>
-        <input type="password" id="loginPin" class="field" style="margin-bottom:14px;" placeholder="4 Haneli Klan PIN (Misafir için boş bırak)" maxlength="4">
-        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn btn-green" onclick="enterFarm(false)">🌱 Çiftliğime Gir</button>
-            <button class="btn btn-plum" onclick="enterFarm(true)">🎭 Misafir (Demo)</button>
+        <div class="hud-group">
+            <a href="index.html" class="hud-pill">← Portala Dön</a>
         </div>
     </div>
 
-    <!-- Ana Oyun Alanı -->
-    <div id="gameArea" style="display:none;">
-        <div class="stats-bar">
-            <div class="stat-pill"><span class="icon">👨‍🌾</span><div><div class="lbl">Çiftçi</div><div class="val" id="stName">-</div></div></div>
-            <div class="stat-pill"><span class="icon">🪙</span><div><div class="lbl">Vadi Altını</div><div class="val" id="stGold">250</div></div></div>
-            <div class="stat-pill"><span class="icon">💎</span><div><div class="lbl">Lorin Kredi</div><div class="val" id="stLK">0 LK</div></div></div>
-            <div class="stat-pill"><span class="icon">⭐</span><div><div class="lbl">Seviye</div><div class="val" id="stLvl">Lv. 1</div></div></div>
-            <div class="stat-pill"><span class="icon">💾</span><div><div class="lbl">Kayıt</div><div class="val" id="stSave" style="font-size:0.9rem;">Hazır</div></div></div>
+    <!-- Tıklanabilir Harita Bölgeleri -->
+    <div class="hotspot" id="hs-animals" onclick="openModal('modal-animals')" style="display:none;">
+        <span class="hotspot-badge" id="badgeAnimals">!</span>
+        <span class="hotspot-label">Ahır & Kümes</span>
+    </div>
+    <div class="hotspot" id="hs-pond" onclick="openModal('modal-animals')" style="display:none;">
+        <span class="hotspot-label">Ördek Göleti</span>
+    </div>
+    <div class="hotspot" id="hs-fields" onclick="openModal('modal-fields')" style="display:none;">
+        <span class="hotspot-badge" id="badgeFields">!</span>
+        <span class="hotspot-label">Tarlalar & Bahçe</span>
+    </div>
+    <div class="hotspot" id="hs-stall" onclick="openModal('modal-market')" style="display:none;">
+        <span class="hotspot-label">Klan Tezgahı</span>
+    </div>
+    <div class="hotspot" id="hs-board" onclick="openModal('modal-orders')" style="display:none;">
+        <span class="hotspot-label">Sipariş Panosu</span>
+    </div>
+    <div class="hotspot" id="hs-cafe" onclick="openModal('modal-kitchen')" style="display:none;">
+        <span class="hotspot-badge" id="badgeKitchen">!</span>
+        <span class="hotspot-label">Fırın & Thelorin Kafe</span>
+    </div>
+
+    <!-- Alt Oyun Çubuğu -->
+    <div class="hud-bottom" id="hudBottom" style="display:none;">
+        <button class="btn btn-green btn-sm" onclick="openModal('modal-fields')">Tarlalar</button>
+        <button class="btn btn-wood btn-sm" onclick="openModal('modal-animals')">Ahır & Gölet</button>
+        <button class="btn btn-wood btn-sm" onclick="openModal('modal-kitchen')">Fırın & Kafe</button>
+        <button class="btn btn-gold btn-sm" onclick="openModal('modal-orders')">Siparişler</button>
+        <button class="btn btn-gold btn-sm" onclick="openModal('modal-market')">Tezgah</button>
+        <button class="btn btn-plum btn-sm" onclick="openModal('modal-lk')">Ambar & LK</button>
+    </div>
+</div>
+
+<!-- GİRİŞ PENCERESİ -->
+<div class="modal-backdrop open" id="loginModal">
+    <div class="login-box">
+        <h1>Thelorin Vadisi</h1>
+        <p>Köyüne girmek için ismini ve 4 haneli Klan PIN kodunu gir. Denemek istersen Misafir modunu açabilirsin.</p>
+        <select id="loginPlayer" class="field" style="margin-bottom:10px;"><option value="">Üyeler yükleniyor...</option></select>
+        <input type="password" id="loginPin" class="field" style="margin-bottom:14px;" placeholder="4 Haneli Klan PIN (Misafir için boş bırak)" maxlength="4">
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="enterFarm(false)">Vadiye Gir</button>
+            <button class="btn btn-plum" onclick="enterFarm(true)">Misafir (Demo)</button>
         </div>
+    </div>
+</div>
 
-        <!-- 2D KÖY HARİTASI -->
-        <div class="village-map">
-            <div class="map-road">
-                <div class="building-tile" id="b-animals" onclick="openPanel('panel-animals', 'b-animals')">
-                    <span class="badge-dot" id="badgeAnimals" style="display:none;">!</span>
-                    <div class="building-icon">🐄</div>
-                    <div class="building-name">Ahır & Gölet</div>
-                    <div class="building-sub">7 Hayvan + Vadi Kurdu</div>
-                </div>
-                <div class="building-tile" id="b-kitchen" onclick="openPanel('panel-kitchen', 'b-kitchen')">
-                    <span class="badge-dot" id="badgeKitchen" style="display:none;">!</span>
-                    <div class="building-icon">☕</div>
-                    <div class="building-name">Fırın & Kafe</div>
-                    <div class="building-sub">20 Sıcak Tarif</div>
-                </div>
-                <div class="building-tile active-b" id="b-market" onclick="openPanel('panel-market', 'b-market')">
-                    <div class="building-icon">🧺</div>
-                    <div class="building-name">Sipariş & Tezgah</div>
-                    <div class="building-sub">Pano & Klan Takası</div>
-                </div>
-                <div class="building-tile" id="b-lk" onclick="openPanel('panel-lk', 'b-lk')">
-                    <div class="building-icon">🏚️</div>
-                    <div class="building-name">Ambar & LK</div>
-                    <div class="building-sub">Hızlı Satış & Yükseltme</div>
-                </div>
-            </div>
-
-            <!-- Çitli Tarla Alanı -->
-            <div class="fence-area">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                    <div style="font-family:'Fraunces',serif; font-weight:800; color:#3d2410; font-size:1.05rem;">🌱 Çitli Tarla & Meyve Bahçesi</div>
-                    <button class="btn btn-gold btn-sm" onclick="harvestAllPlots()">🧺 Hazırları Topla</button>
-                </div>
-                <div class="seed-bar" id="seedBar"></div>
-                <div class="plots-grid" id="plotsGrid"></div>
+<!-- TARLALAR MODALI -->
+<div class="modal-backdrop" id="modal-fields" onclick="bgClose(event, 'modal-fields')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Tarlalar & Meyve Bahçesi</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-gold btn-sm" onclick="harvestAllPlots()">Hazırları Topla</button>
+                <button class="close-btn" onclick="closeModal('modal-fields')">X</button>
             </div>
         </div>
+        <div class="seed-bar" id="seedBar"></div>
+        <div class="plots-grid" id="plotsGrid"></div>
+    </div>
+</div>
 
-        <!-- 1. AHIR & GÖLET -->
-        <section id="panel-animals" class="panel">
-            <div class="panel-head">
-                <div class="panel-title">Ahır, Kümes & Gölet</div>
-                <button class="btn btn-plum btn-sm" onclick="claimPetGift()">🐺 Vadi Kurdu Hediyesi</button>
+<!-- AHIR & GÖLET MODALI -->
+<div class="modal-backdrop" id="modal-animals" onclick="bgClose(event, 'modal-animals')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Ahır, Kümes & Ördek Göleti</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-plum btn-sm" onclick="claimPetGift()">Vadi Kurdu Hediyesi</button>
+                <button class="close-btn" onclick="closeModal('modal-animals')">X</button>
             </div>
-            <div class="grid-cards" id="animalsGrid"></div>
-        </section>
+        </div>
+        <div class="grid-cards" id="animalsGrid"></div>
+    </div>
+</div>
 
-        <!-- 2. FIRIN & KAFE -->
-        <section id="panel-kitchen" class="panel">
-            <div class="panel-head">
-                <div class="panel-title">Taş Fırın, Süt Evi, Kafe & Pastane</div>
-                <button class="btn btn-green btn-sm" onclick="collectAllKitchen()">🍽️ Hazır Ürünleri Al</button>
+<!-- FIRIN & KAFE MODALI -->
+<div class="modal-backdrop" id="modal-kitchen" onclick="bgClose(event, 'modal-kitchen')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Taş Fırın, Süt Evi & Thelorin Kafe</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-green btn-sm" onclick="collectAllKitchen()">Hazırları Al</button>
+                <button class="close-btn" onclick="closeModal('modal-kitchen')">X</button>
             </div>
-            <div id="kitchenQueueArea"></div>
-            <div id="recipesArea"></div>
-        </section>
+        </div>
+        <div id="kitchenQueueArea"></div>
+        <div id="recipesArea"></div>
+    </div>
+</div>
 
-        <!-- 3. SİPARİŞ & KLAN TEZGAHI -->
-        <section id="panel-market" class="panel active">
-            <div class="panel-head">
-                <div class="panel-title">Günlük Sipariş Panosu</div>
-                <button class="btn btn-outline btn-sm" id="refreshOrdersBtn" onclick="generateOrders(true)">🔄 Yeni Siparişler</button>
+<!-- SİPARİŞ PANOSU MODALI -->
+<div class="modal-backdrop" id="modal-orders" onclick="bgClose(event, 'modal-orders')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Günlük Sipariş Panosu</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-outline btn-sm" id="refreshOrdersBtn" onclick="generateOrders(true)">Yeni Siparişler</button>
+                <button class="close-btn" onclick="closeModal('modal-orders')">X</button>
             </div>
-            <div class="grid-cards" id="ordersGrid"></div>
+        </div>
+        <div class="grid-cards" id="ordersGrid"></div>
+    </div>
+</div>
 
-            <div class="panel-head" style="margin-top:24px;">
-                <div class="panel-title">Klan Tezgahı (Üyeler Arası Takas)</div>
+<!-- KLAN TEZGAHI MODALI -->
+<div class="modal-backdrop" id="modal-market" onclick="bgClose(event, 'modal-market')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Klan Tezgahı (Üyeler Arası Takas)</div>
+            <button class="close-btn" onclick="closeModal('modal-market')">X</button>
+        </div>
+        <div class="market-form">
+            <div>
+                <label class="form-lbl" for="sellItemSelect">Satılacak Ürün</label>
+                <select id="sellItemSelect" class="field"></select>
             </div>
-            <div class="market-form">
-                <div>
-                    <label class="form-lbl" for="sellItemSelect">Satılacak Ürün</label>
-                    <select id="sellItemSelect" class="field"></select>
-                </div>
-                <div>
-                    <label class="form-lbl" for="sellQty">Adet</label>
-                    <input type="number" id="sellQty" class="field" value="1" min="1">
-                </div>
-                <div>
-                    <label class="form-lbl" for="sellPrice">Toplam Fiyat (Altın)</label>
-                    <input type="number" id="sellPrice" class="field" value="60" min="5">
-                </div>
-                <button class="btn btn-wood" onclick="listOnMarket()">Tezgaha Koy</button>
+            <div>
+                <label class="form-lbl" for="sellQty">Adet</label>
+                <input type="number" id="sellQty" class="field" value="1" min="1">
             </div>
-            <div class="grid-cards" id="marketGrid"></div>
-        </section>
+            <div>
+                <label class="form-lbl" for="sellPrice">Toplam Fiyat (Altın)</label>
+                <input type="number" id="sellPrice" class="field" value="60" min="5">
+            </div>
+            <button class="btn btn-wood" onclick="listOnMarket()">Tezgaha Koy</button>
+        </div>
+        <div class="grid-cards" id="marketGrid"></div>
+    </div>
+</div>
 
-        <!-- 4. AMBAR & LK -->
-        <section id="panel-lk" class="panel">
-            <div class="panel-head">
-                <div class="panel-title">Çiftlik Ambarım (Hızlı Satış Açık)</div>
-                <button class="btn btn-wood btn-sm" onclick="saveFarmNow()">💾 Şimdi Kaydet</button>
+<!-- AMBAR & LK MODALI -->
+<div class="modal-backdrop" id="modal-lk" onclick="bgClose(event, 'modal-lk')">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div class="modal-title">Ambar & LK Dükkanı</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-wood btn-sm" onclick="saveFarmNow()">Şimdi Kaydet</button>
+                <button class="close-btn" onclick="closeModal('modal-lk')">X</button>
             </div>
-            <div class="inv-grid" id="inventoryGrid"></div>
-
-            <div class="panel-head" style="margin-top:24px;">
-                <div class="panel-title">Lorin Kredi (LK) Vadisi Dükkanı</div>
+        </div>
+        <div class="inv-grid" id="inventoryGrid"></div>
+        <div class="station-title" style="margin-top:20px;">Lorin Kredi (LK) Yükseltmeleri</div>
+        <div class="grid-cards">
+            <div class="item-box">
+                <div><div class="item-title">+1 Yeni Tarla Parseli</div><div class="item-sub">Aynı anda daha fazla ürün büyüt</div></div>
+                <button class="btn btn-plum" onclick="buyLkUpgrade('plot', 35, 'Yeni Tarla Parseli')">35 LK ile Aç</button>
             </div>
-            <div class="grid-cards">
-                <div class="item-box">
-                    <div class="item-top"><div class="item-icon">🌾</div><div><div class="item-title">+1 Yeni Tarla Parseli</div><div class="item-sub">Haritaya yeni toprak kare ekler</div></div></div>
-                    <button class="btn btn-plum" onclick="buyLkUpgrade('plot', 35, 'Yeni Tarla Parseli')">35 LK ile Aç</button>
-                </div>
-                <div class="item-box">
-                    <div class="item-top"><div class="item-icon">🐺</div><div><div class="item-title">Vadi Kurdu (Evcil Hayvan)</div><div class="item-sub">Günde 1 kez +60 Altın ve nadir ürün</div></div></div>
-                    <button class="btn btn-plum" id="buyPetBtn" onclick="buyLkUpgrade('pet', 120, 'Vadi Kurdu')">120 LK ile Sahiplen</button>
-                </div>
-                <div class="item-box">
-                    <div class="item-top"><div class="item-icon">⚡</div><div><div class="item-title">Anında Hasat & Pişirme</div><div class="item-sub">Tüm bekleme sürelerini bitirir</div></div></div>
-                    <button class="btn btn-plum" onclick="buyLkUpgrade('speed', 15, 'Anında Hasat & Pişirme')">15 LK ile Hızlandır</button>
-                </div>
+            <div class="item-box">
+                <div><div class="item-title">Vadi Kurdu (Evcil Hayvan)</div><div class="item-sub">Günde 1 kez +60 Altın ve nadir ürün</div></div>
+                <button class="btn btn-plum" id="buyPetBtn" onclick="buyLkUpgrade('pet', 120, 'Vadi Kurdu')">120 LK ile Sahiplen</button>
             </div>
-        </section>
+            <div class="item-box">
+                <div><div class="item-title">Anında Hasat & Pişirme</div><div class="item-sub">Tüm bekleme sürelerini bitirir</div></div>
+                <button class="btn btn-plum" onclick="buyLkUpgrade('speed', 15, 'Anında Hasat & Pişirme')">15 LK ile Hızlandır</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -444,76 +415,76 @@
 const webAppUrl = "https://script.google.com/macros/s/AKfycbzcBhrNQJ_Tq70sfO3Qm2qCqSdXsPvnm7s3fUfTp2KzpU1J36_f8D98Zp4mqXoep71v8g/exec";
 
 const ITEMS = {
-    bugday: { name: "Buğday", icon: "🌾", sell: 8, sec: 15, seedCost: 2, cat: "crop" },
-    havuc: { name: "Havuç", icon: "🥕", sell: 12, sec: 25, seedCost: 4, cat: "crop" },
-    misir: { name: "Mısır", icon: "🌽", sell: 16, sec: 40, seedCost: 5, cat: "crop" },
-    soya: { name: "Soya", icon: "🫛", sell: 20, sec: 55, seedCost: 6, cat: "crop" },
-    domates: { name: "Domates", icon: "🍅", sell: 26, sec: 80, seedCost: 8, cat: "crop" },
-    patates: { name: "Patates", icon: "🥔", sell: 32, sec: 110, seedCost: 10, cat: "crop" },
-    cilek: { name: "Çilek", icon: "🍓", sell: 42, sec: 150, seedCost: 14, cat: "crop" },
-    balkabagi: { name: "Balkabağı", icon: "🎃", sell: 55, sec: 200, seedCost: 18, cat: "crop" },
-    kahve: { name: "Kahve Çekirdeği", icon: "🫘", sell: 68, sec: 240, seedCost: 22, cat: "crop" },
-    kakao: { name: "Kakao", icon: "🍫", sell: 78, sec: 300, seedCost: 25, cat: "crop" },
-    cay: { name: "Çay Yaprağı", icon: "🍃", sell: 65, sec: 220, seedCost: 20, cat: "crop" },
-    aycicegi: { name: "Ayçiçeği", icon: "🌻", sell: 58, sec: 180, seedCost: 18, cat: "crop" },
-    elma: { name: "Elma", icon: "🍎", sell: 48, sec: 160, seedCost: 15, cat: "crop" },
-    limon: { name: "Limon", icon: "🍋", sell: 52, sec: 170, seedCost: 16, cat: "crop" },
-    kiraz: { name: "Kiraz", icon: "🍒", sell: 60, sec: 190, seedCost: 19, cat: "crop" },
-    lavanta: { name: "Thelorin Lavantası", icon: "🪻", sell: 120, sec: 260, seedCost: 30, cat: "crop", rare: true },
-    yumurta: { name: "Yumurta", icon: "🥚", sell: 20, cat: "animal" },
-    sut: { name: "Süt", icon: "🥛", sell: 28, cat: "animal" },
-    keciSutu: { name: "Keçi Sütü", icon: "🍶", sell: 36, cat: "animal" },
-    yun: { name: "Yün", icon: "🧶", sell: 45, cat: "animal" },
-    bal: { name: "Çiçek Balı", icon: "🍯", sell: 60, cat: "animal" },
-    ordekYumurtasi: { name: "Ördek Yumurtası", icon: "🪺", sell: 44, cat: "animal" },
-    truf: { name: "Trüf Mantarı", icon: "🍄", sell: 90, cat: "animal" },
-    ekmek: { name: "Köy Ekmeği", icon: "🍞", sell: 30, cat: "food" },
-    misirEkmegi: { name: "Mısır Ekmeği", icon: "🥖", sell: 55, cat: "food" },
-    pizza: { name: "Domatesli Pizza", icon: "🍕", sell: 115, cat: "food" },
-    patatesBoregi: { name: "Patates Böreği", icon: "🥐", sell: 110, cat: "food" },
-    mantarliKis: { name: "Mantarlı Kiş", icon: "🥧", sell: 185, cat: "food" },
-    tereyagi: { name: "Tereyağı", icon: "🧈", sell: 52, cat: "food" },
-    peynir: { name: "Köy Peyniri", icon: "🧀", sell: 68, cat: "food" },
-    kaymak: { name: "Ballı Kaymak", icon: "🥣", sell: 120, cat: "food" },
-    cilekliYogurt: { name: "Çilekli Yoğurt", icon: "🍨", sell: 105, cat: "food" },
-    turkKahvesi: { name: "Türk Kahvesi", icon: "☕", sell: 105, cat: "food" },
-    latte: { name: "Sütlü Latte", icon: "🥤", sell: 145, cat: "food" },
-    demlemeCay: { name: "Demleme Çay", icon: "🍵", sell: 95, cat: "food" },
-    balliSut: { name: "Ballı Sıcak Süt", icon: "🥛", sell: 125, cat: "food" },
-    limonata: { name: "Taze Limonata", icon: "🍋", sell: 155, cat: "food" },
-    lavantaLatte: { name: "Lavantalı Latte", icon: "🪻", sell: 290, cat: "food" },
-    elmaliTurta: { name: "Elmalı Turta", icon: "🥧", sell: 165, cat: "food" },
-    cilekliTart: { name: "Çilekli Tart", icon: "🍰", sell: 145, cat: "food" },
-    kirazCheesecake: { name: "Kirazlı Cheesecake", icon: "🎂", sell: 220, cat: "food" },
-    kakaoluKurabiye: { name: "Kakaolu Kurabiye", icon: "🍪", sell: 190, cat: "food" },
-    tiramisu: { name: "Thelorin Tiramisu", icon: "🧁", sell: 320, cat: "food" }
+    bugday: { name: "Buğday", sell: 8, sec: 15, seedCost: 2, cat: "crop" },
+    havuc: { name: "Havuç", sell: 12, sec: 25, seedCost: 4, cat: "crop" },
+    misir: { name: "Mısır", sell: 16, sec: 40, seedCost: 5, cat: "crop" },
+    soya: { name: "Soya", sell: 20, sec: 55, seedCost: 6, cat: "crop" },
+    domates: { name: "Domates", sell: 26, sec: 80, seedCost: 8, cat: "crop" },
+    patates: { name: "Patates", sell: 32, sec: 110, seedCost: 10, cat: "crop" },
+    cilek: { name: "Çilek", sell: 42, sec: 150, seedCost: 14, cat: "crop" },
+    balkabagi: { name: "Balkabağı", sell: 55, sec: 200, seedCost: 18, cat: "crop" },
+    kahve: { name: "Kahve Çekirdeği", sell: 68, sec: 240, seedCost: 22, cat: "crop" },
+    kakao: { name: "Kakao", sell: 78, sec: 300, seedCost: 25, cat: "crop" },
+    cay: { name: "Çay Yaprağı", sell: 65, sec: 220, seedCost: 20, cat: "crop" },
+    aycicegi: { name: "Ayçiçeği", sell: 58, sec: 180, seedCost: 18, cat: "crop" },
+    elma: { name: "Elma", sell: 48, sec: 160, seedCost: 15, cat: "crop" },
+    limon: { name: "Limon", sell: 52, sec: 170, seedCost: 16, cat: "crop" },
+    kiraz: { name: "Kiraz", sell: 60, sec: 190, seedCost: 19, cat: "crop" },
+    lavanta: { name: "Thelorin Lavantası", sell: 120, sec: 260, seedCost: 30, cat: "crop", rare: true },
+    yumurta: { name: "Yumurta", sell: 20, cat: "animal" },
+    sut: { name: "Süt", sell: 28, cat: "animal" },
+    keciSutu: { name: "Keçi Sütü", sell: 36, cat: "animal" },
+    yun: { name: "Yün", sell: 45, cat: "animal" },
+    bal: { name: "Çiçek Balı", sell: 60, cat: "animal" },
+    ordekYumurtasi: { name: "Ördek Yumurtası", sell: 44, cat: "animal" },
+    truf: { name: "Trüf Mantarı", sell: 90, cat: "animal" },
+    ekmek: { name: "Köy Ekmeği", sell: 30, cat: "food" },
+    misirEkmegi: { name: "Mısır Ekmeği", sell: 55, cat: "food" },
+    pizza: { name: "Domatesli Pizza", sell: 115, cat: "food" },
+    patatesBoregi: { name: "Patates Böreği", sell: 110, cat: "food" },
+    mantarliKis: { name: "Mantarlı Kiş", sell: 185, cat: "food" },
+    tereyagi: { name: "Tereyağı", sell: 52, cat: "food" },
+    peynir: { name: "Köy Peyniri", sell: 68, cat: "food" },
+    kaymak: { name: "Ballı Kaymak", sell: 120, cat: "food" },
+    cilekliYogurt: { name: "Çilekli Yoğurt", sell: 105, cat: "food" },
+    turkKahvesi: { name: "Türk Kahvesi", sell: 105, cat: "food" },
+    latte: { name: "Sütlü Latte", sell: 145, cat: "food" },
+    demlemeCay: { name: "Demleme Çay", sell: 95, cat: "food" },
+    balliSut: { name: "Ballı Sıcak Süt", sell: 125, cat: "food" },
+    limonata: { name: "Taze Limonata", sell: 155, cat: "food" },
+    lavantaLatte: { name: "Lavantalı Latte", sell: 290, cat: "food" },
+    elmaliTurta: { name: "Elmalı Turta", sell: 165, cat: "food" },
+    cilekliTart: { name: "Çilekli Tart", sell: 145, cat: "food" },
+    kirazCheesecake: { name: "Kirazlı Cheesecake", sell: 220, cat: "food" },
+    kakaoluKurabiye: { name: "Kakaolu Kurabiye", sell: 190, cat: "food" },
+    tiramisu: { name: "Thelorin Tiramisu", sell: 320, cat: "food" }
 };
 
 const ANIMALS = [
-    { id: "tavuk", name: "Tavuk Kümesi", icon: "🐔", out: "yumurta", sec: 45 },
-    { id: "inek", name: "İnek Ahırı", icon: "🐄", out: "sut", sec: 75 },
-    { id: "keci", name: "Keçi Ağılı", icon: "🐐", out: "keciSutu", sec: 95 },
-    { id: "koyun", name: "Koyun Çayırı", icon: "🐑", out: "yun", sec: 110 },
-    { id: "ari", name: "Arı Kovanı", icon: "🐝", out: "bal", sec: 140 },
-    { id: "ordek", name: "Ördek Göleti", icon: "🦆", out: "ordekYumurtasi", sec: 120 },
-    { id: "mantar", name: "Mantar Kütüğü", icon: "🪵", out: "truf", sec: 200 }
+    { id: "tavuk", name: "Tavuk Kümesi", out: "yumurta", sec: 45 },
+    { id: "inek", name: "İnek Ahırı", out: "sut", sec: 75 },
+    { id: "keci", name: "Keçi Ağılı", out: "keciSutu", sec: 95 },
+    { id: "koyun", name: "Koyun Çayırı", out: "yun", sec: 110 },
+    { id: "ari", name: "Arı Kovanı", out: "bal", sec: 140 },
+    { id: "ordek", name: "Ördek Göleti", out: "ordekYumurtasi", sec: 120 },
+    { id: "mantar", name: "Mantar Kütüğü", out: "truf", sec: 200 }
 ];
 
 const STATIONS = [
-    { id: "firin", title: "🔥 Taş Fırın", recipes: [
+    { id: "firin", title: "Taş Fırın", recipes: [
         { out: "ekmek", sec: 35, req: { bugday: 2 } },
         { out: "misirEkmegi", sec: 45, req: { misir: 1, yumurta: 1 } },
         { out: "pizza", sec: 75, req: { bugday: 2, domates: 1, peynir: 1 } },
         { out: "patatesBoregi", sec: 70, req: { bugday: 1, patates: 1, keciSutu: 1 } },
         { out: "mantarliKis", sec: 110, req: { bugday: 1, yumurta: 1, truf: 1 } }
     ]},
-    { id: "sutEvi", title: "🧀 Süt & Peynir Evi", recipes: [
+    { id: "sutEvi", title: "Süt & Peynir Evi", recipes: [
         { out: "tereyagi", sec: 40, req: { sut: 1 } },
         { out: "peynir", sec: 55, req: { keciSutu: 1 } },
         { out: "kaymak", sec: 70, req: { sut: 1, bal: 1 } },
         { out: "cilekliYogurt", sec: 60, req: { sut: 1, cilek: 1 } }
     ]},
-    { id: "kafe", title: "☕ Thelorin Kafe", recipes: [
+    { id: "kafe", title: "Thelorin Kafe", recipes: [
         { out: "turkKahvesi", sec: 45, req: { kahve: 1 } },
         { out: "latte", sec: 65, req: { kahve: 1, sut: 1 } },
         { out: "demlemeCay", sec: 40, req: { cay: 1 } },
@@ -521,7 +492,7 @@ const STATIONS = [
         { out: "limonata", sec: 60, req: { limon: 1, bal: 1 } },
         { out: "lavantaLatte", sec: 100, req: { kahve: 1, sut: 1, lavanta: 1 } }
     ]},
-    { id: "pastane", title: "🍰 Tatlı & Pastane Tezgahı", recipes: [
+    { id: "pastane", title: "Tatlı & Pastane Tezgahı", recipes: [
         { out: "elmaliTurta", sec: 85, req: { bugday: 1, elma: 1, tereyagi: 1 } },
         { out: "cilekliTart", sec: 80, req: { bugday: 1, cilek: 1, yumurta: 1 } },
         { out: "kirazCheesecake", sec: 110, req: { kiraz: 1, peynir: 1, yumurta: 1 } },
@@ -552,7 +523,7 @@ function toast(msg) {
     const el = document.getElementById("toast");
     el.innerText = msg; el.classList.add("show");
     clearTimeout(window._t);
-    window._t = setTimeout(() => el.classList.remove("show"), 3000);
+    window._t = setTimeout(() => el.classList.remove("show"), 2800);
 }
 function fmtSec(ms) {
     if (ms <= 0) return "Hazır!";
@@ -562,12 +533,16 @@ function fmtSec(ms) {
 function addXp(amount) {
     farm.xp = (farm.xp || 0) + amount;
     const nl = Math.floor(farm.xp / 150) + 1;
-    if (nl > (farm.level || 1)) { farm.level = nl; toast(`🎉 Seviye atladın! Artık Lv. ${nl}!`); }
+    if (nl > (farm.level || 1)) { farm.level = nl; toast(`Seviye atladın! Artık Lv. ${nl}`); }
 }
 async function apiPost(bodyObj) {
     const res = await fetch(webAppUrl, { method: "POST", redirect: "follow", body: JSON.stringify(bodyObj) });
     return res.json();
 }
+
+function openModal(id) { renderAll(); document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
 
 async function initPlayers() {
     const sel = document.getElementById("loginPlayer");
@@ -594,7 +569,7 @@ async function enterFarm(demo) {
         toast("Çiftliğin yükleniyor...");
         try {
             const data = await apiPost({ action: "farm_load", oyuncu: currentPlayer, pin: currentPin });
-            if (data.status !== "success") return toast("❌ " + (data.message || "Giriş başarısız"));
+            if (data.status !== "success") return toast(data.message || "Giriş başarısız");
             currentLK = data.lk || 0;
             farm = Object.assign(defaultFarm(), data.farm || {});
             marketListings = data.market || [];
@@ -603,8 +578,11 @@ async function enterFarm(demo) {
     if (!farm.stations) farm.stations = { firin: [], sutEvi: [], kafe: [], pastane: [] };
     if (!farm.animals) farm.animals = defaultFarm().animals;
     if (!farm.inventory) farm.inventory = {};
-    document.getElementById("loginCard").style.display = "none";
-    document.getElementById("gameArea").style.display = "block";
+
+    closeModal("loginModal");
+    document.getElementById("hudTop").style.display = "flex";
+    document.getElementById("hudBottom").style.display = "flex";
+    document.querySelectorAll(".hotspot").forEach(el => el.style.display = "flex");
     generateOrders(false);
     renderAll();
     setInterval(renderTimersOnly, 1000);
@@ -619,108 +597,90 @@ function scheduleSave() {
 async function saveFarmNow() {
     if (isGuest) {
         localStorage.setItem("thelorin_farm_demo", JSON.stringify(farm));
-        document.getElementById("stSave").innerText = "Demo Kaydedildi";
+        document.getElementById("stSave").innerText = "Demo";
         return;
     }
     try {
         await apiPost({ action: "farm_save", oyuncu: currentPlayer, pin: currentPin, farmData: farm });
-        document.getElementById("stSave").innerText = "Güncel ✓";
-    } catch (e) { document.getElementById("stSave").innerText = "Tekrar Dene"; }
-}
-
-function openPanel(panelId, tileId) {
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".building-tile").forEach(b => b.classList.remove("active-b"));
-    document.getElementById(panelId).classList.add("active");
-    document.getElementById(tileId).classList.add("active-b");
-    renderAll();
+        document.getElementById("stSave").innerText = "Kayıtlı";
+    } catch (e) { document.getElementById("stSave").innerText = "Hata"; }
 }
 
 function renderAll() {
     document.getElementById("stName").innerText = currentPlayer;
-    document.getElementById("stGold").innerText = `${farm.gold || 0}`;
+    document.getElementById("stGold").innerText = `${farm.gold || 0} Altın`;
     document.getElementById("stLK").innerText = `${currentLK} LK`;
     document.getElementById("stLvl").innerText = `Lv. ${farm.level || 1}`;
     const today = new Date().toISOString().slice(0, 10);
     const refBtn = document.getElementById("refreshOrdersBtn");
-    if (refBtn) refBtn.innerText = farm.freeRefreshDate === today ? "🔄 Yeni Siparişler (15 Altın)" : "🔄 Yeni Siparişler (Ücretsiz)";
+    if (refBtn) refBtn.innerText = farm.freeRefreshDate === today ? "Yeni Siparişler (15 Altın)" : "Yeni Siparişler (Ücretsiz)";
     renderSeeds(); renderPlots(); renderAnimals(); renderKitchen(); renderOrders(); renderMarket(); renderInventory();
     const buyPetBtn = document.getElementById("buyPetBtn");
-    if (buyPetBtn) { buyPetBtn.disabled = !!farm.petOwned; buyPetBtn.innerText = farm.petOwned ? "Sahiplenildi ✓" : "120 LK ile Sahiplen"; }
+    if (buyPetBtn) { buyPetBtn.disabled = !!farm.petOwned; buyPetBtn.innerText = farm.petOwned ? "Sahiplenildi" : "120 LK ile Sahiplen"; }
     updateBadges();
 }
 
 function updateBadges() {
     const now = Date.now();
-    const aReady = ANIMALS.some(a => farm.animals[a.id]?.active && farm.animals[a.id].readyAt <= now);
-    document.getElementById("badgeAnimals").style.display = aReady ? "block" : "none";
-    const kReady = STATIONS.some(s => (farm.stations[s.id] || []).some(j => j.finishAt <= now));
-    document.getElementById("badgeKitchen").style.display = kReady ? "block" : "none";
+    document.getElementById("badgeFields").style.display = farm.plots.some(p => p.crop && p.finishAt <= now) ? "block" : "none";
+    document.getElementById("badgeAnimals").style.display = ANIMALS.some(a => farm.animals[a.id]?.active && farm.animals[a.id].readyAt <= now) ? "block" : "none";
+    document.getElementById("badgeKitchen").style.display = STATIONS.some(s => (farm.stations[s.id] || []).some(j => j.finishAt <= now)) ? "block" : "none";
 }
 
 function renderSeeds() {
-    const bar = document.getElementById("seedBar");
-    bar.innerHTML = Object.keys(ITEMS).filter(k => ITEMS[k].cat === "crop").map(k => {
+    document.getElementById("seedBar").innerHTML = Object.keys(ITEMS).filter(k => ITEMS[k].cat === "crop").map(k => {
         const it = ITEMS[k];
-        return `<button class="seed-chip ${selectedSeed === k ? "selected" : ""} ${it.rare ? "rare" : ""}" onclick="selectedSeed='${k}'; renderSeeds();">${it.icon} ${it.name} (${it.seedCost}🪙)</button>`;
+        return `<button class="seed-chip ${selectedSeed === k ? "selected" : ""} ${it.rare ? "rare" : ""}" onclick="selectedSeed='${k}'; renderSeeds();">${it.name} (${it.seedCost})</button>`;
     }).join("");
 }
-
 function renderPlots() {
-    const grid = document.getElementById("plotsGrid"), now = Date.now();
-    grid.innerHTML = farm.plots.map((p, idx) => {
+    const now = Date.now();
+    document.getElementById("plotsGrid").innerHTML = farm.plots.map((p, idx) => {
         if (!p.crop) {
             const s = ITEMS[selectedSeed];
-            return `<div class="plot-card"><div class="plot-emoji">🟫</div><div class="plot-name">Tarla #${idx + 1}</div><div class="plot-timer">Boş</div><button class="btn btn-gold btn-sm" onclick="plantPlot(${idx})">${s.icon} Ek (${s.seedCost}🪙)</button></div>`;
+            return `<div class="plot-card"><div style="font-weight:800;font-size:0.86rem;">Tarla #${idx + 1}</div><div style="font-size:0.78rem;opacity:0.9;">Boş</div><button class="btn btn-gold btn-sm" onclick="plantPlot(${idx})">Ek (${s.seedCost})</button></div>`;
         }
         const it = ITEMS[p.crop], left = p.finishAt - now, ready = left <= 0;
-        return `<div class="plot-card ${ready ? "ready" : ""} ${it.rare ? "lavender" : ""}"><div class="plot-emoji">${it.icon}</div><div class="plot-name">${it.name}</div><div class="plot-timer" data-plot-idx="${idx}">${fmtSec(left)}</div>${ready ? `<button class="btn btn-gold btn-sm" onclick="harvestPlot(${idx})">Topla</button>` : `<button class="btn btn-outline btn-sm" disabled>Büyüyor</button>`}</div>`;
+        return `<div class="plot-card ${ready ? "ready" : ""} ${it.rare ? "lavender" : ""}"><div style="font-weight:800;font-size:0.86rem;">${it.name}</div><div data-plot-idx="${idx}" style="font-size:0.78rem;background:rgba(0,0,0,0.28);padding:2px 8px;border-radius:99px;">${fmtSec(left)}</div>${ready ? `<button class="btn btn-gold btn-sm" onclick="harvestPlot(${idx})">Topla</button>` : `<button class="btn btn-outline btn-sm" disabled>Büyüyor</button>`}</div>`;
     }).join("");
 }
-
 function plantPlot(idx) {
     const it = ITEMS[selectedSeed];
-    if (farm.gold < it.seedCost) return toast("Yetersiz Vadi Altını! Ambardan ürün satabilirsin.");
-    farm.gold -= it.seedCost;
-    farm.plots[idx].crop = selectedSeed;
-    farm.plots[idx].finishAt = Date.now() + it.sec * 1000;
-    toast(`${it.icon} ${it.name} ekildi!`); renderAll(); scheduleSave();
+    if (farm.gold < it.seedCost) return toast("Yetersiz Vadi Altını!");
+    farm.gold -= it.seedCost; farm.plots[idx].crop = selectedSeed; farm.plots[idx].finishAt = Date.now() + it.sec * 1000;
+    toast(`${it.name} ekildi!`); renderAll(); scheduleSave();
 }
 function harvestPlot(idx) {
-    const p = farm.plots[idx];
-    if (!p.crop || p.finishAt > Date.now()) return;
-    const it = ITEMS[p.crop];
-    farm.inventory[p.crop] = (farm.inventory[p.crop] || 0) + 1;
-    p.crop = null; p.finishAt = 0; addXp(10);
-    toast(`+1 ${it.icon} ${it.name} toplandı!`); renderAll(); scheduleSave();
+    const p = farm.plots[idx]; if (!p.crop || p.finishAt > Date.now()) return;
+    const it = ITEMS[p.crop]; farm.inventory[p.crop] = (farm.inventory[p.crop] || 0) + 1;
+    p.crop = null; p.finishAt = 0; addXp(10); toast(`+1 ${it.name} toplandı!`); renderAll(); scheduleSave();
 }
 function harvestAllPlots() {
     let c = 0; const now = Date.now();
     farm.plots.forEach(p => { if (p.crop && p.finishAt <= now) { farm.inventory[p.crop] = (farm.inventory[p.crop] || 0) + 1; p.crop = null; p.finishAt = 0; c++; } });
-    if (c > 0) { addXp(c * 10); toast(`🧺 ${c} tarla hasat edildi!`); renderAll(); scheduleSave(); } else toast("Hazır ürün yok.");
+    if (c > 0) { addXp(c * 10); toast(`${c} tarla hasat edildi!`); renderAll(); scheduleSave(); } else toast("Hazır ürün yok.");
 }
 
 function renderAnimals() {
-    const grid = document.getElementById("animalsGrid"), now = Date.now();
-    grid.innerHTML = ANIMALS.map(a => {
+    const now = Date.now();
+    document.getElementById("animalsGrid").innerHTML = ANIMALS.map(a => {
         const st = farm.animals[a.id] || { readyAt: 0, active: false }, out = ITEMS[a.out];
         let btn = !st.active ? `<button class="btn btn-green btn-sm" onclick="startAnimal('${a.id}')">Besle (${a.sec}s)</button>`
             : st.readyAt > now ? `<button class="btn btn-outline btn-sm" data-animal-id="${a.id}" disabled>${fmtSec(st.readyAt - now)}</button>`
-            : `<button class="btn btn-gold btn-sm" onclick="collectAnimal('${a.id}')">Topla (+1 ${out.icon})</button>`;
-        return `<div class="item-box"><div class="item-top"><div class="item-icon">${a.icon}</div><div><div class="item-title">${a.name}</div><div class="item-sub">${out.icon} ${out.name}</div></div></div>${btn}</div>`;
+            : `<button class="btn btn-gold btn-sm" onclick="collectAnimal('${a.id}')">Topla (+1 ${out.name})</button>`;
+        return `<div class="item-box"><div><div class="item-title">${a.name}</div><div class="item-sub">Ürün: ${out.name}</div></div>${btn}</div>`;
     }).join("");
 }
 function startAnimal(id) {
     const a = ANIMALS.find(x => x.id === id);
     farm.animals[id] = { active: true, readyAt: Date.now() + a.sec * 1000 };
-    toast(`${a.icon} ${a.name} üretime başladı.`); renderAll(); scheduleSave();
+    toast(`${a.name} üretime başladı.`); renderAll(); scheduleSave();
 }
 function collectAnimal(id) {
     const a = ANIMALS.find(x => x.id === id), st = farm.animals[id];
     if (!st || !st.active || st.readyAt > Date.now()) return;
-    farm.inventory[a.out] = (farm.inventory[a.out] || 0) + 1;
-    farm.animals[id] = { active: false, readyAt: 0 }; addXp(12);
-    toast(`+1 ${ITEMS[a.out].icon} ${ITEMS[a.out].name} alındı!`); renderAll(); scheduleSave();
+    farm.inventory[a.out] = (farm.inventory[a.out] || 0) + 1; farm.animals[id] = { active: false, readyAt: 0 }; addXp(12);
+    toast(`+1 ${ITEMS[a.out].name} alındı!`); renderAll(); scheduleSave();
 }
 function claimPetGift() {
     if (!farm.petOwned) return toast("Önce Ambar & LK dükkanından Vadi Kurdu sahiplen!");
@@ -729,22 +689,21 @@ function claimPetGift() {
     farm.petLastClaim = today; farm.gold += 60;
     const g = ["lavanta", "truf", "bal", "kahve"][Math.floor(Math.random() * 4)];
     farm.inventory[g] = (farm.inventory[g] || 0) + 1;
-    toast(`🐺 +60 Altın ve 1x ${ITEMS[g].icon} ${ITEMS[g].name} getirdi!`); renderAll(); scheduleSave();
+    toast(`+60 Altın ve 1x ${ITEMS[g].name} getirdi!`); renderAll(); scheduleSave();
 }
 
 function renderKitchen() {
-    const qArea = document.getElementById("kitchenQueueArea"), rArea = document.getElementById("recipesArea"), now = Date.now();
-    let chips = [];
+    const now = Date.now(); let chips = [];
     STATIONS.forEach(s => (farm.stations[s.id] || []).forEach((job, jIdx) => {
         const it = ITEMS[job.out], left = job.finishAt - now, done = left <= 0;
-        chips.push(`<div class="queue-chip ${done ? "done" : ""}"><span>${it.icon} ${it.name}</span><span data-job="${s.id}:${jIdx}">${fmtSec(left)}</span>${done ? `<button class="btn btn-green btn-sm" onclick="collectJob('${s.id}', ${jIdx})">Al</button>` : ""}</div>`);
+        chips.push(`<div class="queue-chip ${done ? "done" : ""}"><span>${it.name}</span><span data-job="${s.id}:${jIdx}">${fmtSec(left)}</span>${done ? `<button class="btn btn-green btn-sm" onclick="collectJob('${s.id}', ${jIdx})">Al</button>` : ""}</div>`);
     }));
-    qArea.innerHTML = chips.length ? `<div class="active-queue">${chips.join("")}</div>` : "";
-    rArea.innerHTML = STATIONS.map(s => `<div class="station-title">${s.title}</div><div class="grid-cards">${s.recipes.map(r => {
+    document.getElementById("kitchenQueueArea").innerHTML = chips.length ? `<div class="active-queue">${chips.join("")}</div>` : "";
+    document.getElementById("recipesArea").innerHTML = STATIONS.map(s => `<div class="station-title">${s.title}</div><div class="grid-cards">${s.recipes.map(r => {
         const out = ITEMS[r.out];
-        const req = Object.keys(r.req).map(k => `<span style="color:${(farm.inventory[k]||0)>=r.req[k]?"var(--leaf-green)":"var(--danger)"};">${ITEMS[k].icon} ${farm.inventory[k]||0}/${r.req[k]}</span>`).join(" • ");
+        const req = Object.keys(r.req).map(k => `<span style="color:${(farm.inventory[k]||0)>=r.req[k]?"var(--leaf)":"var(--danger)"};">${ITEMS[k].name} ${farm.inventory[k]||0}/${r.req[k]}</span>`).join(" • ");
         const ok = Object.keys(r.req).every(k => (farm.inventory[k] || 0) >= r.req[k]);
-        return `<div class="item-box"><div class="item-top"><div class="item-icon">${out.icon}</div><div><div class="item-title">${out.name}</div><div class="item-sub">${r.sec}s • Satış: ${out.sell}🪙</div></div></div><div style="font-size:0.83rem; font-weight:700;">${req}</div><button class="btn ${ok?"btn-green":"btn-outline"} btn-sm" ${ok?"":"disabled"} onclick="startRecipe('${s.id}','${r.out}')">Hazırla</button></div>`;
+        return `<div class="item-box"><div><div class="item-title">${out.name}</div><div class="item-sub">${r.sec}s • Satış: ${out.sell} Altın</div></div><div style="font-size:0.78rem;font-weight:700;">${req}</div><button class="btn ${ok?"btn-green":"btn-outline"} btn-sm" ${ok?"":"disabled"} onclick="startRecipe('${s.id}','${r.out}')">Hazırla</button></div>`;
     }).join("")}</div>`).join("");
 }
 function startRecipe(sid, outKey) {
@@ -753,17 +712,17 @@ function startRecipe(sid, outKey) {
     Object.keys(rec.req).forEach(k => farm.inventory[k] -= rec.req[k]);
     if (!farm.stations[sid]) farm.stations[sid] = [];
     farm.stations[sid].push({ out: outKey, finishAt: Date.now() + rec.sec * 1000 });
-    toast(`${ITEMS[outKey].icon} ${ITEMS[outKey].name} hazırlanıyor!`); renderAll(); scheduleSave();
+    toast(`${ITEMS[outKey].name} hazırlanıyor!`); renderAll(); scheduleSave();
 }
 function collectJob(sid, idx) {
     const arr = farm.stations[sid]; if (!arr || !arr[idx] || arr[idx].finishAt > Date.now()) return;
     const k = arr[idx].out; farm.inventory[k] = (farm.inventory[k] || 0) + 1; arr.splice(idx, 1); addXp(18);
-    toast(`+1 ${ITEMS[k].icon} ${ITEMS[k].name} pişti!`); renderAll(); scheduleSave();
+    toast(`+1 ${ITEMS[k].name} pişti!`); renderAll(); scheduleSave();
 }
 function collectAllKitchen() {
     let c = 0; const now = Date.now();
     STATIONS.forEach(s => { const keep = []; (farm.stations[s.id] || []).forEach(j => { if (j.finishAt <= now) { farm.inventory[j.out] = (farm.inventory[j.out] || 0) + 1; c++; } else keep.push(j); }); farm.stations[s.id] = keep; });
-    if (c > 0) { addXp(c * 18); toast(`🍽️ ${c} ürün alındı!`); renderAll(); scheduleSave(); } else toast("Hazır ürün yok.");
+    if (c > 0) { addXp(c * 18); toast(`${c} ürün alındı!`); renderAll(); scheduleSave(); } else toast("Hazır ürün yok.");
 }
 
 function generateOrders(paid) {
@@ -773,10 +732,7 @@ function generateOrders(paid) {
             if (farm.gold < 15) return toast("Yenilemek için 15 Altın gerekiyor!");
             if (!confirm("Yeni siparişler için 15 Vadi Altını harcanacak. Emin misin?")) return;
             farm.gold -= 15;
-        } else {
-            farm.freeRefreshDate = today;
-            toast("🎁 Günlük ücretsiz sipariş yenileme kullanıldı!");
-        }
+        } else { farm.freeRefreshDate = today; toast("Günlük ücretsiz sipariş yenileme kullanıldı!"); }
     }
     const keys = Object.keys(ITEMS);
     activeOrders = Array.from({ length: 3 }, (_, i) => {
@@ -786,17 +742,16 @@ function generateOrders(paid) {
     renderAll(); if (paid) scheduleSave();
 }
 function renderOrders() {
-    const grid = document.getElementById("ordersGrid");
-    grid.innerHTML = activeOrders.map(o => {
+    document.getElementById("ordersGrid").innerHTML = activeOrders.map(o => {
         const it = ITEMS[o.item], have = farm.inventory[o.item] || 0, ok = have >= o.qty;
-        return `<div class="item-box"><div class="item-top"><div class="item-icon">${it.icon}</div><div><div class="item-title">${o.qty}x ${it.name}</div><div class="item-sub">Ödül: ${o.reward} 🪙 • Elinde: ${have}</div></div></div><button class="btn ${ok?"btn-gold":"btn-outline"} btn-sm" ${ok?"":"disabled"} onclick="completeOrder(${o.id})">Teslim Et</button></div>`;
+        return `<div class="item-box"><div><div class="item-title">${o.qty}x ${it.name}</div><div class="item-sub">Ödül: ${o.reward} Altın • Elinde: ${have}</div></div><button class="btn ${ok?"btn-gold":"btn-outline"} btn-sm" ${ok?"":"disabled"} onclick="completeOrder(${o.id})">Teslim Et</button></div>`;
     }).join("");
 }
 function completeOrder(id) {
     const idx = activeOrders.findIndex(o => o.id === id); if (idx === -1) return;
     const o = activeOrders[idx]; if ((farm.inventory[o.item] || 0) < o.qty) return;
     farm.inventory[o.item] -= o.qty; farm.gold += o.reward; farm.completedOrders = (farm.completedOrders || 0) + 1; addXp(25);
-    toast(`✅ +${o.reward} Altın kazandın!`); activeOrders.splice(idx, 1);
+    toast(`+${o.reward} Altın kazandın!`); activeOrders.splice(idx, 1);
     if (activeOrders.length === 0) generateOrders(false);
     renderAll(); scheduleSave();
 }
@@ -804,16 +759,14 @@ function completeOrder(id) {
 function renderMarket() {
     const sel = document.getElementById("sellItemSelect");
     const owned = Object.keys(farm.inventory).filter(k => farm.inventory[k] > 0 && ITEMS[k]);
-    sel.innerHTML = owned.length ? owned.map(k => `<option value="${k}">${ITEMS[k].icon} ${ITEMS[k].name} (${farm.inventory[k]})</option>`).join("") : `<option value="">Satılacak ürün yok</option>`;
+    sel.innerHTML = owned.length ? owned.map(k => `<option value="${k}">${ITEMS[k].name} (${farm.inventory[k]})</option>`).join("") : `<option value="">Satılacak ürün yok</option>`;
     const grid = document.getElementById("marketGrid");
-    if (!marketListings.length) { grid.innerHTML = `<div style="color:var(--text-muted); font-weight:700;">Şu an tezgahta açık ilan yok.</div>`; return; }
+    if (!marketListings.length) { grid.innerHTML = `<div style="color:var(--muted);font-weight:700;">Şu an tezgahta açık ilan yok.</div>`; return; }
     grid.innerHTML = marketListings.map(m => {
-        const it = ITEMS[m.itemId] || { icon: "📦" };
         const isMine = m.seller.toLowerCase() === currentPlayer.toLowerCase();
-        return `<div class="item-box"><div class="item-top"><div class="item-icon">${it.icon}</div><div><div class="item-title">${m.qty}x ${m.itemTitle}</div><div class="item-sub">Satıcı: ${m.seller} • Fiyat: ${m.goldPrice}🪙</div></div></div>${isMine ? `<button class="btn btn-danger btn-sm" onclick="cancelMarketListing('${m.id}')">↩ Geri Al (İptal)</button>` : `<button class="btn btn-green btn-sm" onclick="buyMarketListing('${m.id}', ${m.goldPrice})">Satın Al</button>`}</div>`;
+        return `<div class="item-box"><div><div class="item-title">${m.qty}x ${m.itemTitle}</div><div class="item-sub">Satıcı: ${m.seller} • ${m.goldPrice} Altın</div></div>${isMine ? `<button class="btn btn-danger btn-sm" onclick="cancelMarketListing('${m.id}')">Geri Al (İptal)</button>` : `<button class="btn btn-green btn-sm" onclick="buyMarketListing('${m.id}', ${m.goldPrice})">Satın Al</button>`}</div>`;
     }).join("");
 }
-
 async function listOnMarket() {
     const itemId = document.getElementById("sellItemSelect").value;
     const qty = parseInt(document.getElementById("sellQty").value) || 1;
@@ -823,71 +776,66 @@ async function listOnMarket() {
     if (isGuest) { marketListings.unshift({ id: "DEMO-" + Date.now(), seller: "Misafir", itemId, itemTitle: title, qty, goldPrice }); toast("Demo ilan eklendi!"); renderAll(); return; }
     try {
         const res = await apiPost({ action: "farm_market_list", oyuncu: currentPlayer, pin: currentPin, itemId, itemTitle: title, qty, goldPrice });
-        if (res.status === "success") { marketListings = res.market || []; toast(`🧺 ${qty}x ${title} tezgaha konuldu!`); renderAll(); scheduleSave(); }
-        else { farm.inventory[itemId] += qty; toast("❌ " + res.message); }
+        if (res.status === "success") { marketListings = res.market || []; toast(`${qty}x ${title} tezgaha konuldu!`); renderAll(); scheduleSave(); }
+        else { farm.inventory[itemId] += qty; toast(res.message); }
     } catch (e) { farm.inventory[itemId] += qty; toast("Bağlantı hatası!"); }
 }
-
 async function cancelMarketListing(listingId) {
     if (isGuest) {
         const idx = marketListings.findIndex(m => m.id === listingId); if (idx === -1) return;
         const m = marketListings[idx]; farm.inventory[m.itemId] = (farm.inventory[m.itemId] || 0) + m.qty;
-        marketListings.splice(idx, 1); toast("↩ İlan geri alındı!"); renderAll(); return;
+        marketListings.splice(idx, 1); toast("İlan geri alındı!"); renderAll(); return;
     }
     try {
         const res = await apiPost({ action: "farm_market_cancel", oyuncu: currentPlayer, pin: currentPin, listingId });
         if (res.status === "success") {
             const r = res.returned; farm.inventory[r.itemId] = (farm.inventory[r.itemId] || 0) + r.qty;
-            marketListings = res.market || []; toast(`↩ ${r.qty}x ${r.itemTitle} ambara döndü!`); renderAll(); scheduleSave();
-        } else toast("❌ " + res.message);
+            marketListings = res.market || []; toast(`${r.qty}x ${r.itemTitle} ambara döndü!`); renderAll(); scheduleSave();
+        } else toast(res.message);
     } catch (e) { toast("Bağlantı hatası!"); }
 }
-
 async function buyMarketListing(listingId, price) {
     if (farm.gold < price) return toast("Yetersiz Vadi Altını!");
     if (isGuest) {
         const idx = marketListings.findIndex(m => m.id === listingId); if (idx === -1) return;
         const m = marketListings[idx]; farm.gold -= price; farm.inventory[m.itemId] = (farm.inventory[m.itemId] || 0) + m.qty;
-        marketListings.splice(idx, 1); toast(`🤝 ${m.qty}x ${m.itemTitle} alındı!`); renderAll(); return;
+        marketListings.splice(idx, 1); toast(`${m.qty}x ${m.itemTitle} alındı!`); renderAll(); return;
     }
     try {
         const res = await apiPost({ action: "farm_market_buy", oyuncu: currentPlayer, pin: currentPin, listingId });
         if (res.status === "success") {
             const p = res.purchased; farm.gold -= p.goldPrice; farm.inventory[p.itemId] = (farm.inventory[p.itemId] || 0) + p.qty;
-            marketListings = res.market || []; toast(`🤝 ${p.qty}x ${p.itemTitle} alındı!`); renderAll(); scheduleSave();
-        } else toast("❌ " + res.message);
+            marketListings = res.market || []; toast(`${p.qty}x ${p.itemTitle} alındı!`); renderAll(); scheduleSave();
+        } else toast(res.message);
     } catch (e) { toast("Bağlantı hatası!"); }
 }
 
 function renderInventory() {
-    const grid = document.getElementById("inventoryGrid");
     const keys = Object.keys(farm.inventory).filter(k => farm.inventory[k] > 0 && ITEMS[k]);
-    grid.innerHTML = keys.length ? keys.map(k => `<div class="inv-card"><span style="font-weight:800;">${ITEMS[k].icon} ${ITEMS[k].name} <strong>(x${farm.inventory[k]})</strong></span><button class="btn btn-gold btn-sm" onclick="quickSell('${k}')">Sat +${ITEMS[k].sell}🪙</button></div>`).join("") : `<div style="color:var(--text-muted); font-weight:700;">Ambarın boş.</div>`;
+    document.getElementById("inventoryGrid").innerHTML = keys.length ? keys.map(k => `<div class="inv-card"><span style="font-weight:800;font-size:0.88rem;">${ITEMS[k].name} (x${farm.inventory[k]})</span><button class="btn btn-gold btn-sm" onclick="quickSell('${k}')">Sat +${ITEMS[k].sell}</button></div>`).join("") : `<div style="color:var(--muted);font-weight:700;">Ambarın boş.</div>`;
 }
 function quickSell(k) {
     if ((farm.inventory[k] || 0) <= 0) return;
-    farm.inventory[k]--; farm.gold += ITEMS[k].sell;
-    toast(`+${ITEMS[k].sell} Altın kazandın!`); renderAll(); scheduleSave();
+    farm.inventory[k]--; farm.gold += ITEMS[k].sell; toast(`+${ITEMS[k].sell} Altın kazandın!`); renderAll(); scheduleSave();
 }
-
 async function buyLkUpgrade(type, price, label) {
     if (type === "pet" && farm.petOwned) return toast("Vadi Kurdu zaten seninle!");
     if (currentLK < price) return toast(`Yetersiz LK! (${price} LK)`);
     if (!isGuest) {
         try {
             const res = await apiPost({ action: "farm_buy_lk", oyuncu: currentPlayer, pin: currentPin, price, itemName: label });
-            if (res.status !== "success") return toast("❌ " + res.message);
+            if (res.status !== "success") return toast(res.message);
             currentLK = res.newBalance;
         } catch (e) { return toast("Bağlantı hatası!"); }
     } else currentLK -= price;
-    if (type === "plot") { farm.unlockedPlots = (farm.unlockedPlots || 6) + 1; farm.plots.push({ id: farm.plots.length, crop: null, finishAt: 0 }); toast("🌾 Yeni tarla parseli eklendi!"); }
-    else if (type === "pet") { farm.petOwned = true; toast("🐺 Vadi Kurdu artık çiftliğinde!"); }
+    if (type === "plot") { farm.unlockedPlots = (farm.unlockedPlots || 6) + 1; farm.plots.push({ id: farm.plots.length, crop: null, finishAt: 0 }); toast("Yeni tarla parseli açıldı!"); }
+    else if (type === "pet") { farm.petOwned = true; toast("Vadi Kurdu artık çiftliğinde!"); }
     else if (type === "speed") {
         const now = Date.now() - 1000;
         farm.plots.forEach(p => { if (p.crop) p.finishAt = now; });
         Object.keys(farm.animals).forEach(k => { if (farm.animals[k].active) farm.animals[k].readyAt = now; });
         STATIONS.forEach(s => (farm.stations[s.id] || []).forEach(j => { j.finishAt = now; }));
-        toast("⚡ Tüm bekleyenler anında hazır!");
+        toast("Tüm bekleyenler anında hazır!");
     }
     renderAll(); scheduleSave();
 }

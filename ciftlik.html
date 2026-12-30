@@ -510,9 +510,9 @@ const STATIONS = [
 
 // Haritadaki toprak tarla koordinatları (% olarak)
 const PLOT_COORDS = [
-    { x: 42.5, y: 55.5 }, { x: 49.5, y: 51.5 }, { x: 56.5, y: 58.0 },
-    { x: 37.5, y: 63.0 }, { x: 45.0, y: 68.0 }, { x: 52.5, y: 64.5 },
-    { x: 60.0, y: 68.0 }, { x: 47.0, y: 76.5 }, { x: 55.0, y: 74.0 }
+    { x: 42.5, y: 55.0 }, { x: 50.0, y: 51.0 }, { x: 57.5, y: 55.5 },
+    { x: 37.5, y: 63.0 }, { x: 45.0, y: 66.5 }, { x: 52.5, y: 62.5 },
+    { x: 60.0, y: 67.0 }, { x: 47.0, y: 74.5 }, { x: 55.0, y: 72.0 }
 ];
 
 let isGuest = false, currentPlayer = "", currentPin = "", currentLK = 0;
@@ -645,14 +645,18 @@ function renderMapPlots() {
     const now = Date.now();
     layer.innerHTML = farm.plots.map((p, idx) => {
         const coord = PLOT_COORDS[idx] || { x: 40 + (idx % 3) * 9, y: 55 + Math.floor(idx / 3) * 10 };
-        let cls = "map-plot", label = "Ek +";
-        if (p.crop) {
-            const left = p.finishAt - now;
-            if (left <= 0) { cls += " ready"; label = `${ITEMS[p.crop].name} (Al)`; }
-            else { cls += " growing"; label = fmtSec(left); }
+        if (!p.crop) {
+            return `<div class="map-plot empty" id="mplot-${idx}" title="Ekmek için tıkla" style="left:${coord.x}%; top:${coord.y}%;" onclick="onMapPlotClick(${idx})">
+                <div class="map-plot-inner"><span class="map-plot-lbl"></span></div>
+            </div>`;
         }
+        const left = p.finishAt - now;
+        const ready = left <= 0;
+        const cls = ready ? "map-plot ready" : "map-plot growing";
+        const label = ready ? `${ITEMS[p.crop].name} ✓` : fmtSec(left);
         return `<div class="${cls}" id="mplot-${idx}" style="left:${coord.x}%; top:${coord.y}%;" onclick="onMapPlotClick(${idx})">
             <div class="map-plot-inner">
+                <div style="width:30px;height:30px;margin-bottom:2px;">${itemArt(p.crop)}</div>
                 <span class="map-plot-lbl" data-mplot-lbl="${idx}">${label}</span>
             </div>
         </div>`;
